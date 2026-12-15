@@ -13,6 +13,8 @@ The project uses an XGBoost regression model and demonstrates data preparation, 
 
 Note: The application requires authorized Snowflake access and an active Snowflake account.
 
+Public URL: [Insurance Cost Predictor](https://jaswanth-insurance-predictor.streamlit.app/)
+
 ## Machine Learning Problem
 
 Regression
