@@ -2,19 +2,28 @@ definition_version: 2
 entities:
   streamlit_app:
     type: streamlit
+    meta:
+      use_mixins:
+        - streamlit_shared
+    identifier:
+      database: INSURANCE_ML
+      schema: ML_PIPE
+      name: INSURANCE_COST_PREDICTOR
+mixins:
+  streamlit_shared:
+    title: Insurance Cost Predictor
+    query_warehouse: ML_PIPELINE_WH
+    compute_pool: SYSTEM_COMPUTE_POOL_CPU
+    runtime_name: SYSTEM$ST_CONTAINER_RUNTIME_PY3_11
+    execute_as: OWNER
+    artifact_repositories:
+      - SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY
+    grants:
+      - privilege: USAGE
+        role: ACCOUNTADMIN
+        with_grant_option: true
     main_file: streamlit_app.py
     artifacts:
       - pyproject.toml
       - streamlit_app.py
       - .streamlit/config.toml
-    identifier:
-      database: INSURANCE_ML
-      schema: ML_PIPE
-      name: INSURANCE_COST_PREDICTOR
-    title: Insurance Cost Predictor
-    query_warehouse: ML_PIPELINE_WH
-    compute_pool: SYSTEM_COMPUTE_POOL_CPU
-    run_mode: SpcsOnly
-    execute_as: OWNER
-    artifact_repositories:
-      - SNOWFLAKE.SNOWPARK.PYPI_SHARED_REPOSITORY
